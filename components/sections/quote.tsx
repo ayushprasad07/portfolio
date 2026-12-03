@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/motion/reveal"
 import { quote } from "@/data/personal"
 
 function QuoteMark({ className }: { className?: string }) {
@@ -15,7 +16,7 @@ function QuoteMark({ className }: { className?: string }) {
 
 export function Quote() {
   return (
-    <div className="relative mx-auto my-8 flex w-fit flex-col items-end sm:my-12">
+    <Reveal className="relative mx-auto my-8 flex w-fit flex-col items-end sm:my-12">
       <figure className="flex flex-col items-end">
         <blockquote className="relative inline-block w-fit border border-border p-6 text-center text-xl font-medium text-white sm:p-8 xl:text-2xl">
           <QuoteMark className="absolute -top-3.5 left-2 h-6 w-8 bg-background px-1.5 text-muted" />
@@ -28,8 +29,8 @@ export function Quote() {
       </figure>
       <span
         aria-hidden
-        className="animate-bounce-slow absolute top-0 -right-[45%] hidden size-24 border border-border md:inline-block xl:-right-[64%]"
+        className="animate-bounce-slow absolute -top-5 right-2 size-10 border border-border md:top-0 md:-right-[45%] md:size-24 xl:-right-[64%]"
       />
-    </div>
+    </Reveal>
   )
 }

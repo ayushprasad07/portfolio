@@ -68,7 +68,7 @@ export default function AboutPage() {
               className="animate-bounce-slow absolute top-1/2 right-0 h-14 w-28"
             />
             <Image
-              src="/images/about.png"
+              src="/images/about1.png"
               alt="Hooded figure with one hand raised, face hidden."
               width={678}
               height={1014}

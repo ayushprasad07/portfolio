@@ -6,7 +6,7 @@ import { personal } from "@/data/personal"
 
 export function Hero() {
   return (
-    <section className="flex items-center gap-8 py-16 max-md:flex-col md:py-24">
+    <section className="flex items-center gap-8 py-12 max-md:flex-col md:py-24">
       <div className="flex flex-1 flex-col items-start gap-6">
         <h1 className="mb-2 text-3xl leading-[1.35] font-semibold text-white">
           Hello, I&apos;m Ayush.{" "}
@@ -21,10 +21,10 @@ export function Hero() {
         <OutlineLink href="/contact">Contact me!!</OutlineLink>
       </div>
       <div className="flex w-full flex-col items-center justify-center md:w-[45%]">
-        <div className="relative w-full max-w-[440px]">
+        <div className="relative w-full max-w-[340px] sm:max-w-[440px]">
           <LogoOutline className="animate-show-ltr absolute top-[20%] left-0 -z-10 h-auto w-[35%]" />
           <Image
-            src="/images/hero.png"
+            src="/images/hero1.png"
             alt="Hooded figure in a cap, face hidden, used as the portfolio visual mark."
             width={308}
             height={261}
@@ -37,8 +37,11 @@ export function Hero() {
             cols={5}
           />
         </div>
-        <p className="flex w-full max-w-[440px] items-center border border-border p-2 text-base font-medium text-muted">
-          <span aria-hidden className="mr-2 inline-block size-4 shrink-0 bg-primary" />
+        <p className="flex w-full max-w-[340px] items-center border border-border p-2 text-sm font-medium text-muted sm:max-w-[440px] sm:text-base">
+          <span
+            aria-hidden
+            className="mr-2 inline-block size-3.5 shrink-0 animate-pulse bg-primary sm:size-4"
+          />
           <span>{personal.availability}</span>
         </p>
       </div>

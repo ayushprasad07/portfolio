@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { Fira_Code } from "next/font/google"
 import { SideOrnaments } from "@/components/decorations/side-ornaments"
+import { IntroGate } from "@/components/intro/intro-gate"
 import { Footer } from "@/components/layout/footer"
 import { Header } from "@/components/layout/header"
 import { CustomCursor } from "@/components/motion/custom-cursor"
@@ -49,10 +50,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <CustomCursor />
-        <SideOrnaments />
-        <Header />
-        <div className="flex-1 pt-[68px]">{children}</div>
-        <Footer />
+        <IntroGate>
+          <SideOrnaments />
+          <Header />
+          <div className="flex-1 pt-[68px]">{children}</div>
+          <Footer />
+        </IntroGate>
       </body>
     </html>
   )

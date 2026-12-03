@@ -63,7 +63,7 @@ export function Header() {
           <button
             ref={buttonRef}
             type="button"
-            className="relative z-50 mx-2 flex w-10 flex-col items-end justify-between gap-2 border-none bg-transparent py-2 outline-none lg:hidden"
+            className="relative z-50 mx-2 flex w-10 flex-col items-end justify-between gap-2 border-none bg-transparent py-2 outline-none active:scale-95 lg:hidden"
             aria-expanded={open}
             aria-controls={menuId}
             onClick={() => setMenuPath(open ? null : pathname)}
@@ -94,10 +94,21 @@ export function Header() {
                 open && "max-lg:left-0",
               )}
             >
-              {navigation.map((item) => {
+              {navigation.map((item, index) => {
                 const active = isActivePath(pathname, item.href)
                 return (
-                  <li key={item.href}>
+                  <li
+                    key={item.href}
+                    style={{
+                      transitionDelay: open ? `${index * 60}ms` : "0ms",
+                    }}
+                    className={cn(
+                      "max-lg:transition-all max-lg:duration-300",
+                      open
+                        ? "max-lg:translate-x-0 max-lg:opacity-100"
+                        : "max-lg:translate-x-6 max-lg:opacity-0",
+                    )}
+                  >
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}
@@ -115,10 +126,30 @@ export function Header() {
                   </li>
                 )
               })}
-              <li>
+              <li
+                style={{
+                  transitionDelay: open ? `${navigation.length * 60}ms` : "0ms",
+                }}
+                className={cn(
+                  "max-lg:transition-all max-lg:duration-300",
+                  open
+                    ? "max-lg:translate-x-0 max-lg:opacity-100"
+                    : "max-lg:translate-x-6 max-lg:opacity-0",
+                )}
+              >
                 <LanguageSelect />
               </li>
-              <li className="mt-12 w-full lg:hidden">
+              <li
+                style={{
+                  transitionDelay: open ? `${(navigation.length + 1) * 60}ms` : "0ms",
+                }}
+                className={cn(
+                  "mt-12 w-full max-lg:transition-all max-lg:duration-300 lg:hidden",
+                  open
+                    ? "max-lg:translate-y-0 max-lg:opacity-100"
+                    : "max-lg:translate-y-4 max-lg:opacity-0",
+                )}
+              >
                 <SocialLinks className="justify-start gap-6" showLabels={false} />
               </li>
             </ul>

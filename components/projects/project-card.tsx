@@ -1,3 +1,6 @@
+"use client"
+
+import { motion, useReducedMotion } from "framer-motion"
 import { OutlineLink } from "@/components/ui/outline-link"
 import { ProjectArt } from "@/components/projects/project-art"
 import type { Project } from "@/data/projects"
@@ -10,9 +13,19 @@ export function ProjectCard({
   project: Project
   detailed?: boolean
 }) {
+  const reduce = useReducedMotion()
+
   if (detailed) {
     return (
-      <article className="flex w-full flex-col border border-border bg-background transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] hover:scale-[1.02] hover:border-primary md:flex-row">
+      <motion.article
+        initial={reduce ? false : { opacity: 0, y: 14 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.1 }}
+        whileHover={reduce ? undefined : { scale: 1.02 }}
+        whileTap={reduce ? undefined : { scale: 0.99 }}
+        transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
+        className="flex w-full flex-col border border-border bg-background transition-colors duration-300 hover:border-primary md:flex-row"
+      >
         <div className="flex flex-col border-b border-border md:w-[300px] md:shrink-0 md:border-r md:border-b-0 lg:w-[320px]">
           <ProjectArt art={project.art} className="h-[160px] sm:h-[175px]" />
           <ul className="flex flex-wrap items-start gap-x-3 gap-y-1 p-3 text-sm text-muted">
@@ -67,12 +80,20 @@ export function ProjectCard({
             ) : null}
           </div>
         </div>
-      </article>
+      </motion.article>
     )
   }
 
   return (
-    <article className="h-fit w-full border border-border bg-background transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] hover:scale-105 hover:border-primary">
+    <motion.article
+      initial={reduce ? false : { opacity: 0, y: 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      whileHover={reduce ? undefined : { scale: 1.05 }}
+      whileTap={reduce ? undefined : { scale: 0.98 }}
+      transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
+      className="h-fit w-full border border-border bg-background transition-colors duration-300 hover:border-primary"
+    >
       <ProjectArt art={project.art} />
       <ul className="flex flex-wrap items-start gap-2 border-t border-b border-border p-2 text-base text-muted">
         {project.technologies.map((tech) => (
@@ -109,6 +130,6 @@ export function ProjectCard({
           ) : null}
         </div>
       </div>
-    </article>
+    </motion.article>
   )
 }
